@@ -1,0 +1,37 @@
+[
+  {
+    "category": "Agent Components",
+    "text": "We have described agent programs (in very high-level terms) as consisting of various components, whose function it is to answer questions such as: 'What is the world like now?' 'What action should I do now?' 'What do my actions do?' The next question for a student of AI is, 'How on Earth do these components work?' It takes about a thousand pages to begin to answer that question properly, but here we want to draw the reader's attention to some basic distinctions among the various ways that the components can represent the environment that the agent inhabits.",
+    "summary": "Introduces agent program components and their functions, highlighting the need to understand how they work and setting up a discussion on representation distinctions."
+  },
+  {
+    "category": "Representation Axes",
+    "text": "Roughly speaking, we can place the representations along an axis of increasing complexity and expressive power—atomic, factored, and structured. To illustrate these ideas, it helps to consider a particular agent component, such as the one that deals with 'What my actions do.' This component describes the changes that might occur in the environment as the result of taking an action, and Figure 2.16 provides schematic depictions of how those transitions might be represented.",
+    "summary": "Describes the axis of increasing complexity and expressive power for representations, using an agent component as an example and referencing a figure for illustration."
+  },
+  {
+    "category": "Atomic Representation",
+    "text": "In an atomic representation each state of the world is indivisible—it has no internal structure. Consider the task of finding a driving route from one end of a country to the other via some sequence of cities (we address this problem in Figure 3.1 on page 82). For the purposes of solving this problem, it may suffice to reduce the state of the world to just the name of the city we are in—a single atom of knowledge, a 'black box' whose only discernible property is that of being identical to or different from another black box. The standard algorithms underlying search and game-playing (Chapters 3, 4, and 6), hidden Markov models (Chapter 14), and Markov decision processes (Chapter 16) all work with atomic representations.",
+    "summary": "Defines atomic representation as having indivisible states, illustrates with a driving route example, and lists algorithms that use it."
+  },
+  {
+    "category": "Factored Representation",
+    "text": "A factored representation splits up each state into a fixed set of variables or attributes, each of which can have a value. Consider a higher-fidelity description for the same driving problem, where we need to be concerned with more than just atomic location in one city or another; we might need to pay attention to how much gas is in the tank, our current GPS coordinates, whether or not the oil warning light is working, how much money we have for tolls, what station is on the radio, and so on. While two different atomic states have nothing in common—they are just different black boxes—two different factored states can share some attributes (such as being at some particular GPS location) and not others (such as having lots of gas or having no gas); this makes it much easier to work out how to turn one state into another. Many important areas of AI are based on factored representations, including constraint satisfaction algorithms (Chapter 5), propositional logic (Chapter 7), planning (Chapter 11), Bayesian networks (Chapters 12, 13, 14, 15, and 18), and various machine learning algorithms.",
+    "summary": "Defines factored representation as splitting states into variables, contrasts with atomic representation using a driving example, and lists AI areas that use it."
+  },
+  {
+    "category": "Structured Representation",
+    "text": "For many purposes, we need to understand the world as having things in it that are related to each other, not just variables with values. For example, we might notice that a large truck ahead of us is reversing into the driveway of a dairy farm, but a loose cow is blocking the truck's path. A factored representation is unlikely to be pre-equipped with the attribute TruckAheadBackingIntoDairyFarmDrivewayBlockedByLooseCow with value true or false. Instead, we would need a structured representation, in which objects such as cows and trucks and their various and varying relationships can be described explicitly (see Figure 2.16(c)). Structured representations underlie relational databases and first-order logic (Chapters 8, 9, and 10), first-order probability models (Chapter 18), and much of natural language understanding (Chapters 24 and 25). In fact, much of what humans express in natural language concerns objects and their relationships.",
+    "summary": "Explains the need for structured representation to handle objects and relationships, provides an example, and lists applications in AI and natural language."
+  },
+  {
+    "category": "Representation Axes",
+    "text": "As we mentioned earlier, the axis along which atomic, factored, and structured representations lie is the axis of increasing expressiveness. Roughly speaking, a more expressive representation can capture, at least as concisely, everything a less expressive one can capture, plus some more. Often, the more expressive language is much more concise; for example, the rules of chess can be written in a page or two of a structured-representation language such as first-order logic but require thousands of pages when written in a factored-representation language such as propositional logic and around 1038 pages when written in an atomic language such as that of finite-state automata. On the other hand, reasoning and learning become more complex as the expressive power of the representation increases. To gain the benefits of expressive representations while avoiding their drawbacks, intelligent systems for the real world may need to operate at all points along the axis simultaneously.",
+    "summary": "Discusses the axis of increasing expressiveness for representations, using chess rules as an example to show conciseness trade-offs and complexity in reasoning and learning."
+  },
+  {
+    "category": "Localist vs Distributed Representation",
+    "text": "Another axis for representation involves the mapping of concepts to locations in physical memory, whether in a computer or in a brain. If there is a one-to-one mapping between concepts and memory locations, we call that a localist representation. On the other hand, if the representation of a concept is spread over many memory locations, and each memory location is employed as part of the representation of multiple different concepts, we call that a distributed representation. Distributed representations are more robust against noise and information loss. With a localist representation, the mapping from concept to memory location is arbitrary, and if a transmission error garbles a few bits, we might confuse Truck with the unrelated concept Truce. But with a distributed representation, you can think of each concept representing a point in multidimensional space, and if you garble a few bits you move to a nearby point in that space, which will have similar meaning.",
+    "summary": "Introduces the axis of localist vs distributed representation, defines each type, and explains the robustness advantages of distributed representation against noise."
+  }
+]
